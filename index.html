@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'sha256-YsZUCChjGo200MS7kYwyx3iBkBFHXUtIm9xIck7x5ME='; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orlo Worlds: a multi-timeline MMORPG in the making</title>
+<meta name="description" content="A multi-timeline MMORPG in development, on the ground and in space: adventures, puzzles, building, player cities, and a mystery nobody can explain to you.">
+<link rel="canonical" href="https://orlo.games/">
+<meta name="theme-color" content="#0c100e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Orlo Worlds">
+<meta property="og:url" content="https://orlo.games/">
+<meta property="og:title" content="Orlo Worlds">
+<meta property="og:description" content="A multi-timeline MMORPG in development, on the ground and in space. You wake in a small town in the woods, and nobody can say how long you were gone.">
+<meta property="og:image" content="https://orlo.games/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A small town between tall spruces, with the words: Orlo Worlds, a multi-timeline MMORPG, in development.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="preload" href="/fonts/lora.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Lora; src: url(/fonts/lora.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: Lora; src: url(/fonts/lora-italic.woff2) format("woff2"); font-weight: 400 700; font-style: italic; font-display: swap; }
+@font-face { font-family: Barlow; src: url(/fonts/barlow-regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Barlow; src: url(/fonts/barlow-medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: Barlow; src: url(/fonts/barlow-semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+
+[hidden] { display: none !important; } /* or a button with a layout of its own stays in view */
+
+/* The colours are those of the game's own screens. */
+:root {
+  --ink: #111613;
+  --deep: #0a0e0c;
+  --night: #06080b;
+  --bone: #e9e5d8;
+  --dim: #b3b3a3;
+  --brass: #eeb05c;
+  --gold: #d99a4e;
+  --edge: clamp(1.25rem, 4.5vw, 5rem);
+  --cut: clamp(18px, 2.4vw, 40px);
+  --cut-corner: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--ink); scroll-behavior: smooth; scroll-padding-top: 4.5rem; -webkit-text-size-adjust: 100%; }
+body { color: var(--bone); font: 400 1.125rem/1.6 Barlow, "Segoe UI", system-ui, sans-serif; overflow-x: clip; }
+img, video { display: block; max-width: 100%; }
+picture { display: contents; }
+ul { list-style: none; padding: 0; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+h1, h2, h3, dt, .voice, .lead { font-family: Lora, Georgia, serif; font-weight: 500; text-wrap: balance; }
+h1 { font-size: clamp(3.25rem, 10.5vw, 9.5rem); line-height: .92; letter-spacing: -.03em; }
+h2 { font-size: clamp(2.1rem, 4.6vw, 4.1rem); line-height: 1.06; letter-spacing: -.018em; }
+p { max-width: 36em; text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 4px; }
+
+.marks { position: absolute; width: 0; height: 0; }
+.full { fill: var(--brass); }
+.line { fill: none; stroke: var(--brass); stroke-width: 1.8; stroke-linejoin: round; }
+.shard { width: .95em; height: 1.6em; fill: var(--gold); flex: none; }
+.side { fill: #000; opacity: .22; }
+
+.skip { position: fixed; left: 1rem; top: -4rem; z-index: 30; background: var(--brass); color: #22160a; padding: .6rem 1rem; }
+.skip:focus { top: 1rem; }
+
+/* ---- the line at the top ---- */
+.top { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: .85rem var(--edge); transition: background-color .3s; }
+.top::before { content: ""; position: absolute; inset: 0 0 -2.5rem; z-index: -1; background: linear-gradient(rgb(6 8 11 / .62), transparent); pointer-events: none; }
+.top.solid { background: rgb(10 14 12 / .94); }
+.top.solid::before { opacity: 0; }
+.name { display: inline-flex; align-items: center; gap: .55em; font: 500 1.2rem/1 Lora, Georgia, serif; text-decoration: none; white-space: nowrap; }
+.top nav { display: flex; gap: clamp(1rem, 2.4vw, 2.2rem); font-weight: 500; font-size: 1.02rem; }
+.top nav a { text-decoration: none; padding: .45rem 0; border-bottom: 2px solid transparent; }
+.top nav a:hover { border-color: var(--brass); }
+
+main.trailer { padding-top: 12vh; min-height: 100vh; }
+main.trailer p { color: var(--bone); }
+
+/* ---- the opening ---- */
+.opening { position: relative; min-height: 100vh; min-height: 100svh; display: grid; align-items: end; isolation: isolate; background: var(--deep); overflow: clip; }
+.behind, .behind img, .behind video { position: absolute; inset: 0; width: 100%; height: 100%; }
+.behind { z-index: -1; }
+.behind img, .behind video { object-fit: cover; object-position: 50% 50%; } /* trailer/cut.py cuts the film for phones around the same middle */
+.behind video { opacity: 0; transition: opacity 1.2s; }
+.behind video.on { opacity: 1; }
+.behind::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(10 14 12 / .96) 0, rgb(10 14 12 / .72) 24%, rgb(10 14 12 / .12) 58%, transparent 75%); }
+.opening .words { padding: 9rem var(--edge) clamp(2.5rem, 7vh, 5rem); }
+.voice { font-size: clamp(1.35rem, 2.35vw, 2.1rem); line-height: 1.32; max-width: 25em; margin-top: 1.4rem; font-weight: 400; }
+.plain { margin-top: 1rem; }
+.kind { margin-top: 1.5rem; font-weight: 600; font-size: clamp(1.15rem, 1.7vw, 1.9rem); line-height: 1.35; color: var(--brass); max-width: none; }
+.press { margin-top: 1.8rem; display: flex; flex-wrap: wrap; gap: .9rem; }
+.button, .viewer button, .hold, .start { font: 600 1.06rem/1 Barlow, sans-serif; color: var(--bone); background: rgb(17 22 19 / .8); border: 0; cursor: pointer; }
+.button { --cut: 12px; display: inline-block; padding: 1.05rem 1.7rem; text-decoration: none; background: var(--brass); color: #22160a; clip-path: var(--cut-corner); }
+.button:hover { background: #ffd596; }
+.button.quiet { background: rgb(233 229 216 / .16); color: var(--bone); }
+.button.quiet:hover { background: rgb(233 229 216 / .28); }
+.button:focus-visible { outline-offset: -5px; outline-color: #22160a; }
+.button.quiet:focus-visible { outline-color: var(--brass); }
+.hold { position: absolute; right: var(--edge); bottom: clamp(2.5rem, 7vh, 5rem); padding: .8rem 1rem; font-weight: 500; font-size: .98rem; }
+
+/* ---- the trailer ---- */
+.trailer { background: var(--deep); padding: 1.5rem var(--edge) clamp(3rem, 6vw, 5rem); }
+.trailer h2 { font-size: clamp(1.7rem, 2.6vw, 2.3rem); margin-bottom: 1rem; }
+.screen { position: relative; max-width: max(20rem, calc((100vh - 13rem) * 16 / 9)); }
+.screen video { width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.start { position: absolute; left: 0; bottom: 0; display: flex; align-items: center; gap: .8rem; padding: 1.3rem 1.8rem; background: var(--brass); color: #22160a; font-size: 1.2rem; }
+.start:hover { background: #ffd596; }
+.start svg { width: 1.4em; height: 1.4em; fill: currentColor; }
+.trailer p { margin-top: 1rem; color: var(--dim); }
+.trailer details { margin-top: .5rem; max-width: 46em; }
+.trailer summary { width: fit-content; padding: .5rem 0; color: var(--bone); cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+.trailer details p { margin-top: .3rem; }
+
+/* ---- what it is, and how far each part is ---- */
+.what { padding: clamp(5rem, 10vw, 9rem) var(--edge) clamp(2rem, 4vw, 3rem); display: grid; grid-template-columns: 5fr 7fr; column-gap: clamp(2rem, 7vw, 8rem); }
+.what .text { position: sticky; top: 6rem; align-self: start; }
+.what .text p { margin-top: 1.3rem; }
+.what li { display: grid; grid-template-columns: 1fr auto; column-gap: 1.5rem; padding: 1.05rem 0 1.15rem; border-top: 1px solid rgb(233 229 216 / .16); }
+.what li:last-child { border-bottom: 1px solid rgb(233 229 216 / .16); }
+.what li a { justify-self: start; font: 500 clamp(1.4rem, 2.1vw, 1.85rem)/1.2 Lora, Georgia, serif; color: var(--bone); text-decoration: none; }
+.what li a:hover { color: var(--brass); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.what li p { grid-column: 1; color: var(--dim); margin-top: .25rem; }
+.what li .stand { grid-column: 2; grid-row: 1; color: var(--brass); margin-top: 0; align-self: baseline; }
+
+/* ---- the story: three days on one line, then a gap, then the waking ---- */
+.story { padding: clamp(5rem, 10vw, 9rem) var(--edge) clamp(1rem, 3vw, 3rem); }
+.story > p { margin-top: 1.3rem; }
+.story ol { list-style: none; padding: 0; margin: clamp(2.5rem, 5vw, 4.5rem) 0 clamp(2rem, 4vw, 3rem); display: grid; grid-template-columns: repeat(3, 1fr) 1.25fr; }
+.story li { position: relative; padding: 1.9rem clamp(1.2rem, 2.6vw, 3rem) 0 0; }
+.story li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--brass); }
+.story li:nth-child(3)::before { background: linear-gradient(to right, var(--brass) 45%, transparent 88%); }
+.story li::after { content: ""; position: absolute; left: 0; top: -.42rem; width: .62rem; height: .95rem; background: var(--brass); clip-path: polygon(50% 0, 100% 38%, 50% 100%, 0 38%); }
+.story .after { padding-right: 0; margin-left: clamp(1.5rem, 7vw, 8rem); }
+.story .after::before { right: calc(var(--edge) * -1); background: var(--bone); }
+.story .after::after { background: var(--bone); }
+.story h3 { font-size: clamp(1.4rem, 2.1vw, 1.85rem); line-height: 1.2; }
+.story li p { margin-top: .6rem; color: var(--dim); }
+.story .after p { color: var(--bone); }
+
+/* ---- a wide picture with words on it: the mystery, the cities ---- */
+.mystery, .cities { position: relative; display: grid; align-items: end; isolation: isolate; min-height: min(100vh, 68vw); overflow: clip; }
+.mystery { margin-top: clamp(8rem, 13vw, 12rem); }
+.mystery img, .cities img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.mystery::before, .cities::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(10 14 12 / .95) 0, rgb(10 14 12 / .72) 38%, transparent 74%); }
+.mystery .text, .cities .text { padding: 30vh var(--edge) clamp(2.5rem, 8vh, 6rem); }
+.mystery p, .cities p { margin-top: 1.1rem; }
+.stand + .stand { margin-top: .4rem !important; }
+
+/* ---- other people ---- */
+.people { padding: clamp(1rem, 3vw, 3rem) 0 clamp(5rem, 10vw, 9rem); }
+.people .text { grid-column: 1 / 6; align-self: center; padding-left: var(--edge); }
+.people .text, .people .wide { grid-row: 1; }
+.people .wide { grid-column: 6 / 13; clip-path: none; height: min(78vh, 42vw); }
+
+/* ---- Threshold, and what people make ---- */
+.part { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: clamp(1rem, 2vw, 2rem); }
+.part .text p { margin-top: 1.3rem; }
+.stand { display: flex; gap: .7em; align-items: baseline; font-weight: 500; color: var(--brass); }
+.stand svg, .crafts svg, dt svg { width: .72em; height: 1.2em; flex: none; position: relative; top: .22em; }
+.part img, .pictures img { clip-path: var(--cut-corner); object-fit: cover; width: 100%; height: 100%; }
+
+.town { padding-top: clamp(5rem, 9vw, 8rem); row-gap: clamp(1rem, 2vw, 2rem); }
+.town .text { grid-column: 1 / 6; grid-row: 1; align-self: center; padding-left: var(--edge); }
+.town .wide { grid-column: 6 / 13; grid-row: 1; clip-path: none; height: min(78vh, 46vw); object-position: 42% 50%; }
+.town .far { grid-column: 1 / 11; grid-row: 2; clip-path: none; height: auto; aspect-ratio: 16 / 8.6; }
+.town .near { grid-column: 8 / 13; grid-row: 2; align-self: end; height: auto; aspect-ratio: 4 / 3; margin: 0 var(--edge) -5vw 0; width: auto; z-index: 1; clip-path: none; box-shadow: 0 0 0 clamp(.5rem, 1vw, 1rem) var(--ink); }
+
+.made { padding-top: clamp(8rem, 15vw, 14rem); }
+.made .wide { grid-column: 1 / -1; grid-row: 1; clip-path: none; height: min(92vh, 56vw); object-position: 50% 62%; }
+.made .text { grid-column: 1 / 9; grid-row: 2; padding: clamp(2.5rem, 5vw, 4.5rem) 0 0 var(--edge); }
+.made .crafts { display: flex; flex-wrap: wrap; gap: 2rem clamp(1.5rem, 5vw, 5rem); align-content: start; grid-column: 1 / 7; grid-row: 3; padding: clamp(2.5rem, 5vw, 5rem) 0 clamp(4rem, 9vw, 8rem) var(--edge); }
+.made .near { grid-column: 7 / 13; grid-row: 3; clip-path: none; margin: clamp(2.5rem, 5vw, 5rem) 0 clamp(4rem, 9vw, 8rem); height: auto; min-height: 100%; }
+.crafts h3 { font: 500 1.125rem/1.3 Barlow, sans-serif; color: var(--dim); margin-bottom: 1.1rem; }
+.crafts li { display: flex; align-items: baseline; gap: .5em; font: 500 clamp(1.3rem, 2vw, 1.75rem)/1.2 Lora, Georgia, serif; padding: .34rem 0; }
+.crafts .open { color: var(--dim); }
+
+/* ---- the climb: from the road to the sky ---- */
+.climb { background: var(--night); }
+.here, .mystery, .cities { scroll-margin-top: -4.5rem; } /* wide pictures begin at the very top, under the line with the name */
+.step { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; align-items: end; isolation: isolate; overflow: clip; background: var(--night); }
+.step img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+/* The ship stands to the right of the words. */
+.step .clouds { width: 130%; max-width: none; object-position: 50% 42%; }
+.step::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top right, rgb(6 8 11 / .96) 0, rgb(6 8 11 / .8) 26%, transparent 56%), linear-gradient(to top, rgb(6 8 11 / .5), transparent 34%); }
+.step .text { padding: 0 var(--edge) clamp(2.5rem, 8vh, 6rem); }
+.step h3 { font-size: clamp(2.1rem, 4.6vw, 4.1rem); line-height: 1.06; letter-spacing: -.018em; }
+.step p { margin-top: 1.1rem; }
+
+/* The star system. It stays for one more screen than the others, and a year goes by meanwhile. */
+.turning { margin-bottom: 100vh; background: radial-gradient(ellipse at 64% 40%, #10161c 0, var(--night) 62%); }
+.turning::before { background: linear-gradient(to top right, rgb(6 8 11 / .97) 0, rgb(6 8 11 / .84) 32%, transparent 60%); }
+.round { position: absolute; z-index: -2; left: 14%; top: 50%; width: 100%; height: auto; transform: translateY(-58%); overflow: visible; }
+.ways { fill: none; stroke: rgb(233 229 216 / .2); stroke-width: 1; }
+.ways .home { stroke: var(--brass); stroke-opacity: .75; stroke-width: 1.4; }
+.ways *, .ring { vector-effect: non-scaling-stroke; }
+.ring { fill: none; stroke: rgb(233 229 216 / .42); vector-effect: none; }
+.round text { font: 500 19px Barlow, sans-serif; fill: var(--bone); text-anchor: middle; paint-order: stroke; stroke: rgb(6 8 11 / .85); stroke-width: 5px; stroke-linejoin: round; }
+.turning dl { margin-top: 1.4rem; display: grid; grid-template-columns: repeat(2, minmax(0, 17em)); gap: .8rem 2rem; }
+.turning dt { font: 500 1em/1.4 Barlow, sans-serif; color: var(--dim); }
+.turning dd { font: 500 1.16em/1.35 Lora, Georgia, serif; text-wrap: balance; }
+.turning .day { color: var(--bone); font-weight: 600; font-variant-numeric: tabular-nums; margin-top: .5rem; }
+.turning .day + dl { margin-top: 1.2rem; }
+
+/* ---- later ---- */
+.later { background: var(--night); padding: clamp(6rem, 13vw, 12rem) var(--edge) clamp(5rem, 10vw, 9rem); position: relative; }
+.lead { font-size: clamp(1.3rem, 2vw, 1.7rem); font-weight: 400; color: var(--dim); margin-top: 1rem; }
+.later dl { margin-top: clamp(2.5rem, 5vw, 4.5rem); display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(2rem, 4vw, 4rem) clamp(2rem, 7vw, 8rem); max-width: 74rem; }
+.later dt { display: flex; align-items: baseline; gap: .55em; font-size: clamp(1.5rem, 2.6vw, 2.2rem); line-height: 1.2; }
+.later dd { margin-top: .55rem; max-width: 30em; }
+.date { margin-top: clamp(3rem, 6vw, 5rem); color: var(--brass); font-weight: 500; }
+
+/* ---- pictures ---- */
+.pictures { background: var(--deep); padding: clamp(5rem, 10vw, 9rem) var(--edge); }
+.pictures > p { margin-top: 1rem; }
+.pictures ul { margin-top: clamp(2rem, 4vw, 3.5rem); display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(.6rem, 1.2vw, 1.2rem); }
+.pictures li { grid-column: span 2; aspect-ratio: 16 / 10; }
+/* Nine pictures: a large one with two beside it, a row of three, two with a large one beside them. */
+.pictures li:nth-child(1), .pictures li:nth-child(9) { grid-column: span 4; grid-row: span 2; aspect-ratio: auto; }
+.pictures li:nth-child(7), .pictures li:nth-child(8) { grid-column: 1 / 3; }
+.pictures li:nth-child(9) { grid-column: 3 / 7; }
+.pictures ul { grid-auto-flow: dense; }
+.pictures li a { display: block; height: 100%; overflow: clip; clip-path: var(--cut-corner); }
+.pictures img { clip-path: none; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.pictures a:hover img { transform: scale(1.025); }
+.pictures a:focus-visible { outline: none; }
+.pictures li:has(a:focus-visible) { outline: 3px solid var(--brass); outline-offset: 4px; }
+
+.viewer { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 0; background: var(--night); color: var(--bone); }
+.viewer[open] { display: grid; grid-template-rows: 1fr auto; }
+.viewer::backdrop { background: var(--night); }
+.viewer figure { min-height: 0; display: grid; grid-template-rows: 1fr auto; }
+.viewer figure img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.viewer figcaption { padding: .9rem var(--edge) 0; }
+.viewer .keys { display: flex; gap: .5rem; padding: .8rem var(--edge) 1.2rem; }
+.viewer button { min-width: 3.25rem; min-height: 3rem; padding: 0 1rem; background: rgb(233 229 216 / .13); }
+.viewer button:hover { background: rgb(233 229 216 / .26); }
+.viewer [data-go] { font-size: 1.7rem; line-height: 1; }
+.viewer [data-close] { margin-left: auto; }
+
+/* ---- the foot ---- */
+footer { background: var(--deep); padding: clamp(3rem, 6vw, 5rem) var(--edge) 3.5rem; border-top: 1px solid rgb(233 229 216 / .14); }
+footer p { margin-top: .5rem; color: var(--dim); }
+footer .name { font-size: 1.5rem; color: var(--bone); margin-bottom: .6rem; }
+footer .small { font-size: 1rem; margin-top: 1.4rem; }
+
+@media (min-width: 100rem) { body { font-size: 1.28rem; } }
+
+/* ---- small screens ---- */
+@media (max-width: 60rem) {
+  .town .text, .made .text, .made .crafts { grid-column: 1 / -1; padding-right: var(--edge); }
+  .mystery .text, .cities .text { padding-top: 46vh; }
+  .mystery::before, .cities::before { background: linear-gradient(to top, rgb(10 14 12 / .96) 0, rgb(10 14 12 / .82) 58%, transparent 86%); }
+  .step .ship { object-position: 62% 50%; }
+  .step .lights { object-position: 24% 50%; }
+  .step .clouds { width: 100%; height: 76%; object-position: 78% 50%; mask-image: linear-gradient(#000 74%, transparent); } /* the cloud stands above the words */
+  .story ol { grid-template-columns: 1fr; }
+  .story li, .story .after { margin: 0; padding: 0 0 2rem 1.7rem; }
+  .story li::before, .story .after::before { left: 0; right: auto; top: .55rem; bottom: -.55rem; width: 2px; height: auto; }
+  .story li:nth-child(3)::before { background: linear-gradient(to bottom, var(--brass) 45%, transparent 92%); }
+  .story li::after { left: calc(1px - .31rem); top: .35rem; }
+  .story .after { margin-top: 3.5rem; }
+  /* All of the words must fit, so this one is as long as they need and scrolls past like any other part. */
+  .step.turning { position: relative; height: auto; min-height: 100svh; margin-bottom: 0; padding-top: calc(5.5rem + 62vw); }
+  .turning::before { background: linear-gradient(to top, rgb(6 8 11 / .96) 0, rgb(6 8 11 / .9) 62%, transparent 84%); }
+  .round { left: -32%; top: 5.5rem; width: 164%; transform: none; }
+  .step::before { background: linear-gradient(to top, rgb(6 8 11 / .95) 0, rgb(6 8 11 / .74) 36%, transparent 70%); }
+  .what { grid-template-columns: 1fr; row-gap: 2.5rem; }
+  .what .text { position: static; }
+  .people .text { grid-column: 1 / -1; padding-right: var(--edge); padding-bottom: 1.5rem; }
+  .people .wide { grid-column: 1 / -1; grid-row: 2; height: 66vw; }
+  .town .text { padding-bottom: 1.5rem; }
+  .town .wide { grid-column: 1 / -1; grid-row: 2; height: 74vw; }
+  .town .far { grid-column: 1 / -1; grid-row: 3; aspect-ratio: 16 / 10; }
+  .town .near { grid-column: 3 / 13; grid-row: 4; margin: -14vw var(--edge) 0 0; }
+  .made { padding-top: 5rem; }
+  .made .near { grid-column: 1 / -1; aspect-ratio: 16 / 10; min-height: 0; }
+  .made .wide { height: 74vw; }
+  .made .crafts { padding-bottom: 2.5rem; }
+  .made .near { grid-row: 4; margin: 0; }
+  .behind img, .behind video { object-position: 50% 50%; }
+}
+@media (max-width: 46rem) {
+  .round text { font-size: 32px; }
+  body { font-size: 1.0625rem; }
+  .top nav a:not(:first-of-type, :last-of-type) { display: none; }
+  .what li { grid-template-columns: 1fr; }
+  .what li .stand { grid-column: 1; grid-row: auto; margin-top: .35rem; }
+  .later dl { grid-template-columns: 1fr; }
+  .pictures ul { grid-template-columns: repeat(2, 1fr); }
+  .pictures li:nth-child(n) { grid-column: span 1; aspect-ratio: 1; }
+  .pictures li:nth-child(4n + 1), .pictures li:last-child { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 16 / 10; }
+  .hold { bottom: auto; top: 4.5rem; }
+}
+/* Text must never be cut off where the window is very low. */
+/* Nor would its words fit a low window. */
+@media (min-width: 60.01rem) and (max-height: 46rem) {
+  .step.turning { position: relative; height: auto; min-height: 100vh; margin-bottom: 0; padding-top: 6.5rem; }
+}
+@media (max-height: 34rem) {
+  .step { position: relative; height: auto; min-height: 100vh; padding-top: 40vh; background: var(--night); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { transition: none !important; animation: none !important; }
+  .step { position: relative; }
+  .turning { margin-bottom: 0; }
+}
+</style>
+<script type="module" src="/page.97939c4e4a.js"></script>
+</head>
+<body>
+
+<!-- The three marks used beside each part: built, in our test build, planned. -->
+<svg class="marks" aria-hidden="true" focusable="false">
+  <symbol id="shard" viewBox="8 2 16 28"><path d="M16 3l7 10-7 16-7-16z"/><path class="side" d="M16 3l7 10-7 16z"/></symbol>
+  <symbol id="built" viewBox="8 2 16 28"><path class="full" d="M16 3l7 10-7 16-7-16z"/></symbol>
+  <symbol id="testing" viewBox="8 2 16 28"><path class="line" d="M16 3l7 10-7 16-7-16z"/><path class="full" d="M9.6 13.6h12.8L16 28.2z"/></symbol>
+  <symbol id="planned" viewBox="8 2 16 28"><path class="line" d="M16 3l7 10-7 16-7-16z"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="top">
+  <a class="name" href="#start"><svg class="shard" aria-hidden="true"><use href="#shard"/></svg>Orlo Worlds</a>
+  <nav aria-label="On this page">
+<a href="#trailer">Trailer</a>
+    <a href="#story">Story</a>
+    <a href="#cities">Cities</a>
+    <a href="#weather">Weather</a>
+    <a href="#space">Space</a>
+    <a href="#planets">Planets</a>
+    <a href="#timelines">Timelines</a>
+    <a href="#pictures">Pictures</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="opening" id="start">
+    <div class="behind">
+      <picture><source type="image/avif" srcset="/p/opening-480.2a19b53abe.avif 480w, /p/opening-800.2a19b53abe.avif 800w, /p/opening-1280.2a19b53abe.avif 1280w, /p/opening-1920.2a19b53abe.avif 1920w, /p/opening-2560.2a19b53abe.avif 2560w" sizes="max(100vw, 130vh)"><img src="/p/opening-1280.2a19b53abe.webp" srcset="/p/opening-480.2a19b53abe.webp 480w, /p/opening-800.2a19b53abe.webp 800w, /p/opening-1280.2a19b53abe.webp 1280w, /p/opening-1920.2a19b53abe.webp 1920w, /p/opening-2560.2a19b53abe.webp 2560w" sizes="max(100vw, 130vh)" width="2560" height="1440" fetchpriority="high" decoding="async" alt="Threshold in the morning, seen from under two spruces: a square with a fountain and a campfire, wooden halls around it, woods behind."></picture>
+<video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source src="/f/opening-small.383538ccda.mp4" type="video/mp4" media="(max-width: 46rem)"><source src="/f/opening.d0b1424933.webm" type="video/webm"><source src="/f/opening.3c2d5cfae2.mp4" type="video/mp4"></video>
+    </div>
+    <div class="words">
+      <h1>Orlo Worlds</h1>
+      <p class="kind">A multi-timeline MMORPG, on the ground and in space</p>
+      <p class="voice">You wake in a small town in the woods. Nobody can say how long you were gone.</p>
+      <p class="plain">In development.</p>
+      <p class="press">
+<a class="button" href="#trailer" data-start-trailer>Watch the trailer</a>
+        <a class="button quiet" href="#what">What it is</a>
+      </p>
+    </div>
+<button class="hold" type="button" hidden>Pause the film</button>
+  </section>
+
+  <section class="trailer" id="trailer" aria-labelledby="trailer-title">
+    <h2 id="trailer-title">The trailer</h2>
+    <div class="screen">
+      <video controls playsinline preload="none" poster="/p/trailer-still-1280.09dc93d614.webp"><source src="/f/trailer.743e0d6b99.webm" type="video/webm"><source src="/f/trailer.b3581baac3.mp4" type="video/mp4"></video>
+      <button class="start" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play the trailer</button>
+    </div>
+    <p>Filmed in the development version. The sound is the game’s own.</p>
+    <details>
+      <summary>What the trailer shows</summary>
+      <p>Out of the woods into Threshold: the fountain, the smithy, the market stall, the fire, the inn, then the whole town from above. After that, other places: a town by night, palms by the water, broad trees in low sun, a thunderstorm in a wood, a town in falling snow, mountains, northern lights and an eclipse of the sun over the sea. A small ship lifts off from the grass and climbs through the clouds into space. It crosses the dark between worlds, to grey ground without air and to ground cracked by lava. It passes a black hole and flies through a wormhole, and on the other side there is another sky.</p>
+      <p>The words in it: “Filmed in the development version. Everything here is unfinished.” “You wake in a town you have never seen.” “Nobody here knows the names you ask for.” “The town is called Threshold.” “Then the road goes on.” “And the weather turns.” “And up.” “And out.” “Orlo Worlds. A multi-timeline MMORPG, in development. orlo.games.” Nobody speaks.</p>
+    </details>
+  </section>
+  
+
+  <section class="what" id="what" aria-labelledby="what-title">
+    <div class="text">
+      <h2 id="what-title">One game, more than one timeline</h2>
+      <p>Orlo Worlds is an MMORPG: a world you share with many other players. You explore it, work and build in it, and try to find out what nobody in it can tell you. This is what we are making, and how far each part is.</p>
+    </div>
+    <ul>
+      <li>
+        <a href="#story">Story</a>
+        <p>Three days in a town that knows you, then a waking in one that doesn’t.</p>
+        <p class="stand"><svg aria-hidden="true"><use href="#built"/></svg>The beginning is built</p>
+      </li>
+      <li>
+        <a href="#mystery">Mystery</a>
+        <p>Nobody can tell you how long you were gone, or why. Finding out is the story.</p>
+        <p class="stand"><svg aria-hidden="true"><use href="#built"/></svg>Begun</p>
+      </li>
+      <li>
+        <a href="#mystery">Adventures</a>
+        <p>Work for the people of the town and trouble in the woods. Longer journeys come later.</p>
+        <p class="stand"><svg aria-hidden="true"><use href="#built"/></svg>First ones built</p>
+      </li>
+      <li>
+        <a href="#mystery">Puzzles</a>
+        <p>Some for one clear head, some that need several.</p>
+        <p class="stand"><svg aria-hidden="true"><use href="#planned"/></svg>Planned</p>
+      </li>
+      <li>
+        <a href="#threshold">Ground</a>
+        <p>A town in the woods to begin in. Past it other towns, hills, snow and a sea with tides.</p>
+        <p class="stand"><svg aria-hidden="true"><use href="#built"/></svg>First town built</p>
+      </li>
+      <li>
+        <a href="#weather">Weather</a>
+        <p>Rain, snow, fog, dust and thunder, each with a cause you could trace.</p>
+        <p class="stand"><svg aria-hidden="true"><use href="#testing"/></svg>In our test build</p>
+      </li>
+      <li>
+        <a href="#space">Space</a>
+        <p>Climb from the grass into orbit, with no loading screen between.</p>
+        <p class="stand"><svg aria-hidden="true"><use href="#testing"/></svg>In our test build</p>
+      </li>
+      <li>
+        <a href="#planets">Planets</a>
+        <p>Real orbits, and out of them days, years, seasons, tides and eclipses.</p>
+        <p class="stand"><svg aria-hidden="true"><use href="#testing"/></svg>In our test build</p>
+      </li>
+      <li>
+        <a href="#stars">Star systems</a>
+        <p>Every star on the map is a place, with ways from each one to the next.</p>
+        <p class="stand"><svg aria-hidden="true"><use href="#testing"/></svg>In our test build</p>
+      </li>
+      <li>
+        <a href="#timelines">Timelines</a>
+        <p>More than one, and ways to travel between them.</p>
+        <p class="stand"><svg aria-hidden="true"><use href="#planned"/></svg>Planned</p>
+      </li>
+      <li>
+        <a href="#cities">Building</a>
+        <p>A piece of land, a house on it, and furniture somebody made.</p>
+        <p class="stand"><svg aria-hidden="true"><use href="#planned"/></svg>Planned</p>
+      </li>
+      <li>
+        <a href="#cities">Player cities</a>
+        <p>Founded and run by the people who live in them.</p>
+        <p class="stand"><svg aria-hidden="true"><use href="#planned"/></svg>Planned</p>
+      </li>
+      <li>
+        <a href="#people">Other people</a>
+        <p>Talk, trade and duel today. Groups and guilds are planned.</p>
+        <p class="stand"><svg aria-hidden="true"><use href="#built"/></svg>First part built</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="story" id="story" aria-labelledby="story-title">
+    <h2 id="story-title">It begins in Averholt</h2>
+    <p>You are twenty, and Averholt is the small town where everybody knows you. The game opens on your last three days there.</p>
+    <ol>
+      <li>
+        <h3>Three days before</h3>
+        <p>It is your birthday, and Corin, your oldest friend, wants a race. The street lamps have begun to hum. Nobody knows why.</p>
+      </li>
+      <li>
+        <h3>Two days before</h3>
+        <p>You lend a hand at the forge, in the bakery or with the medicines, and keep the first thing you ever make. Nobody in town is sleeping.</p>
+      </li>
+      <li>
+        <h3>The last day</h3>
+        <p>A frightened animal runs off into the woods, and you go after her. Then the sky goes wrong.</p>
+      </li>
+      <li class="after">
+        <h3>And then you wake</h3>
+        <p>It is a town you have never seen. Nobody here knows the names you ask for. You are not the first they have found like this.</p>
+      </li>
+    </ol>
+    <p class="stand"><svg aria-hidden="true"><use href="#built"/></svg>The three days, the waking and the first mission are built.</p>
+  </section>
+
+  <section class="part town" id="threshold" aria-labelledby="town-title">
+    <div class="text">
+      <h2 id="town-title">The town is called Threshold</h2>
+      <p>It has a fountain in the middle and spruces all around. The people who live here have work for you. Take it, or go your own way: pick herbs, break ore, learn to handle a blade, sell what you found in the square.</p>
+      <p class="stand"><svg aria-hidden="true"><use href="#built"/></svg>Built. Playable in our development version.</p>
+    </div>
+    <picture><source type="image/avif" srcset="/p/fountain-480.522d52650c.avif 480w, /p/fountain-800.522d52650c.avif 800w, /p/fountain-1280.522d52650c.avif 1280w, /p/fountain-1920.522d52650c.avif 1920w" sizes="(min-width: 60rem) 58vw, 100vw"><img class="wide" src="/p/fountain-1280.522d52650c.webp" srcset="/p/fountain-480.522d52650c.webp 480w, /p/fountain-800.522d52650c.webp 800w, /p/fountain-1280.522d52650c.webp 1280w, /p/fountain-1920.522d52650c.webp 1920w" sizes="(min-width: 60rem) 58vw, 100vw" width="1920" height="1080" loading="lazy" decoding="async" alt="A round stone fountain with violet crystals growing in its water, a mossy hall behind it."></picture>
+    <picture><source type="image/avif" srcset="/p/porch-480.2affd8d074.avif 480w, /p/porch-800.2affd8d074.avif 800w, /p/porch-1280.2affd8d074.avif 1280w, /p/porch-1920.2affd8d074.avif 1920w" sizes="(min-width: 60rem) 40vw, 82vw"><img class="near" src="/p/porch-1280.2affd8d074.webp" srcset="/p/porch-480.2affd8d074.webp 480w, /p/porch-800.2affd8d074.webp 800w, /p/porch-1280.2affd8d074.webp 1280w, /p/porch-1920.2affd8d074.webp 1920w" sizes="(min-width: 60rem) 40vw, 82vw" width="1920" height="1080" loading="lazy" decoding="async" alt="A porch with worn floorboards, a green door and a small lamp burning beside it."></picture>
+    <picture><source type="image/avif" srcset="/p/square-480.0d00ba8db8.avif 480w, /p/square-800.0d00ba8db8.avif 800w, /p/square-1280.0d00ba8db8.avif 1280w, /p/square-1920.0d00ba8db8.avif 1920w" sizes="(min-width: 60rem) 83vw, 100vw"><img class="far" src="/p/square-1280.0d00ba8db8.webp" srcset="/p/square-480.0d00ba8db8.webp 480w, /p/square-800.0d00ba8db8.webp 800w, /p/square-1280.0d00ba8db8.webp 1280w, /p/square-1920.0d00ba8db8.webp 1920w" sizes="(min-width: 60rem) 83vw, 100vw" width="1920" height="1080" loading="lazy" decoding="async" alt="The whole square from above: halls around the paving, the fountain in the middle, woods behind."></picture>
+  </section>
+
+  <section class="mystery" id="mystery" aria-labelledby="mystery-title">
+    <picture><source type="image/avif" srcset="/p/rain-480.7f6751044c.avif 480w, /p/rain-800.7f6751044c.avif 800w, /p/rain-1280.7f6751044c.avif 1280w, /p/rain-1920.7f6751044c.avif 1920w, /p/rain-2560.7f6751044c.avif 2560w" sizes="max(100vw, 130vh)"><img src="/p/rain-1280.7f6751044c.webp" srcset="/p/rain-480.7f6751044c.webp 480w, /p/rain-800.7f6751044c.webp 800w, /p/rain-1280.7f6751044c.webp 1280w, /p/rain-1920.7f6751044c.webp 1920w, /p/rain-2560.7f6751044c.webp 2560w" sizes="max(100vw, 130vh)" width="2560" height="1440" loading="lazy" decoding="async" alt="Rain falling between the trunks of a tall, dark wood."></picture>
+    <div class="text">
+      <h2 id="mystery-title">Nobody can tell you why</h2>
+      <p>How long were you gone, and why? What became of the people you knew? Finding out is what the whole story is about. We won’t give it away here.</p>
+      <p>No arrow will point you to the answers. You look for them on adventures, in puzzles to work out alone or with others, and in what people tell each other.</p>
+      <p class="stand"><svg aria-hidden="true"><use href="#built"/></svg>The first missions in Threshold are built.</p>
+      <p class="stand"><svg aria-hidden="true"><use href="#planned"/></svg>The next chapters, puzzles and longer adventures are planned.</p>
+    </div>
+  </section>
+
+  <section class="part made" id="made" aria-labelledby="made-title">
+    <picture><source type="image/avif" srcset="/p/forge-480.0b7b948dd3.avif 480w, /p/forge-800.0b7b948dd3.avif 800w, /p/forge-1280.0b7b948dd3.avif 1280w, /p/forge-1920.0b7b948dd3.avif 1920w" sizes="100vw"><img class="wide" src="/p/forge-1280.0b7b948dd3.webp" srcset="/p/forge-480.0b7b948dd3.webp 480w, /p/forge-800.0b7b948dd3.webp 800w, /p/forge-1280.0b7b948dd3.webp 1280w, /p/forge-1920.0b7b948dd3.webp 1920w" sizes="100vw" width="1920" height="1080" loading="lazy" decoding="async" alt="A forge with glowing coals under an iron hood, an anvil on a tree stump in front."></picture>
+    <div class="text">
+      <h2 id="made-title">Made by somebody you can meet</h2>
+      <p>What is worth having in Orlo is made by players. One breaks the ore, another brings in the timber, and the smith who joins them leaves a name on the blade. Everything wears out, so a good maker is never out of work. Nobody can master every craft, so everybody needs somebody.</p>
+    </div>
+    <div class="crafts">
+      <div>
+        <h3>Professions, built</h3>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#built"/></svg>Miner</li>
+          <li><svg aria-hidden="true"><use href="#built"/></svg>Forager</li>
+          <li><svg aria-hidden="true"><use href="#built"/></svg>Hunter</li>
+          <li><svg aria-hidden="true"><use href="#built"/></svg>Smith</li>
+          <li><svg aria-hidden="true"><use href="#built"/></svg>Outfitter</li>
+          <li><svg aria-hidden="true"><use href="#built"/></svg>Cook</li>
+        </ul>
+      </div>
+      <div class="open">
+        <h3>Professions, planned</h3>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#planned"/></svg>Artificer</li>
+          <li><svg aria-hidden="true"><use href="#planned"/></svg>Apothecary</li>
+          <li><svg aria-hidden="true"><use href="#planned"/></svg>Builder</li>
+          <li><svg aria-hidden="true"><use href="#planned"/></svg>Healer</li>
+          <li><svg aria-hidden="true"><use href="#planned"/></svg>Performer</li>
+          <li><svg aria-hidden="true"><use href="#planned"/></svg>Scholar</li>
+        </ul>
+      </div>
+    </div>
+    <picture><source type="image/avif" srcset="/p/stall-480.91e28b76dd.avif 480w, /p/stall-800.91e28b76dd.avif 800w, /p/stall-1280.91e28b76dd.avif 1280w, /p/stall-1920.91e28b76dd.avif 1920w" sizes="(min-width: 60rem) 46vw, 100vw"><img class="near" src="/p/stall-1280.91e28b76dd.webp" srcset="/p/stall-480.91e28b76dd.webp 480w, /p/stall-800.91e28b76dd.webp 800w, /p/stall-1280.91e28b76dd.webp 1280w, /p/stall-1920.91e28b76dd.webp 1920w" sizes="(min-width: 60rem) 46vw, 100vw" width="1920" height="1080" loading="lazy" decoding="async" alt="A market stall with crates of apples, pumpkins and cabbages."></picture>
+  </section>
+
+  <section class="part people" id="people" aria-labelledby="people-title">
+    <div class="text">
+      <h2 id="people-title">Better in company</h2>
+      <p>Other players stand in the same square as you. Talk to them, trade face to face, settle an argument in a duel. Later you should be able to set out as a group, start a guild, and end the day where somebody is making music.</p>
+      <p class="stand"><svg aria-hidden="true"><use href="#built"/></svg>Talking, trading and duels are built.</p>
+      <p class="stand"><svg aria-hidden="true"><use href="#planned"/></svg>Groups, guilds and performers are planned.</p>
+    </div>
+    <picture><source type="image/avif" srcset="/p/board-480.aa61abb273.avif 480w, /p/board-800.aa61abb273.avif 800w, /p/board-1280.aa61abb273.avif 1280w, /p/board-1920.aa61abb273.avif 1920w" sizes="(min-width: 60rem) 58vw, 100vw"><img class="wide" src="/p/board-1280.aa61abb273.webp" srcset="/p/board-480.aa61abb273.webp 480w, /p/board-800.aa61abb273.webp 800w, /p/board-1280.aa61abb273.webp 1280w, /p/board-1920.aa61abb273.webp 1920w" sizes="(min-width: 60rem) 58vw, 100vw" width="1920" height="1080" loading="lazy" decoding="async" alt="A notice board with papers pinned to it, a market stall behind."></picture>
+  </section>
+
+  <section class="cities" id="cities" aria-labelledby="cities-title">
+    <picture><source type="image/avif" srcset="/p/night-480.44c1f521d0.avif 480w, /p/night-800.44c1f521d0.avif 800w, /p/night-1280.44c1f521d0.avif 1280w, /p/night-1920.44c1f521d0.avif 1920w" sizes="max(100vw, 130vh)"><img src="/p/night-1280.44c1f521d0.webp" srcset="/p/night-480.44c1f521d0.webp 480w, /p/night-800.44c1f521d0.webp 800w, /p/night-1280.44c1f521d0.webp 1280w, /p/night-1920.44c1f521d0.webp 1920w" sizes="max(100vw, 130vh)" width="1920" height="1080" loading="lazy" decoding="async" alt="A town at night, its windows and street lamps lit."></picture>
+    <div class="text">
+      <h2 id="cities-title">Then build a city of your own</h2>
+      <p>This town is one of ours. The next one could be yours. Claim a piece of land, put a house on it and fill it with things other players made. When enough of you live side by side, found a city: choose a mayor, decide what gets built where, and keep a market worth the journey.</p>
+      <p class="stand"><svg aria-hidden="true"><use href="#planned"/></svg>Building and player cities are planned. Neither can be played yet.</p>
+    </div>
+  </section>
+
+  <section class="climb" id="worlds" aria-labelledby="worlds-title">
+    <div class="step">
+      <picture><source type="image/avif" srcset="/p/road-480.635f3f7676.avif 480w, /p/road-800.635f3f7676.avif 800w, /p/road-1280.635f3f7676.avif 1280w, /p/road-1920.635f3f7676.avif 1920w" sizes="max(100vw, 130vh)"><img src="/p/road-1280.635f3f7676.webp" srcset="/p/road-480.635f3f7676.webp 480w, /p/road-800.635f3f7676.webp 800w, /p/road-1280.635f3f7676.webp 1280w, /p/road-1920.635f3f7676.webp 1920w" sizes="max(100vw, 130vh)" width="1920" height="1080" loading="lazy" decoding="async" alt="A road beside a stream at dusk, leading into the woods."></picture>
+      <div class="text">
+        <h2 id="worlds-title">Then the road goes on</h2>
+        <p>Threshold is one settlement of many. Past the last hall lie other towns, woods, hills and a sea with tides. The sun goes down, and one after the other the lamps come on.</p>
+        <p class="stand"><svg aria-hidden="true"><use href="#testing"/></svg>Running in our own test build, not yet in the online game.</p>
+      </div>
+    </div>
+    <div class="here" id="weather"></div>
+    <div class="step">
+      <picture><source type="image/avif" srcset="/p/clouds-480.4daa5f788b.avif 480w, /p/clouds-800.4daa5f788b.avif 800w, /p/clouds-1280.4daa5f788b.avif 1280w, /p/clouds-1920.4daa5f788b.avif 1920w, /p/clouds-2560.4daa5f788b.avif 2560w" sizes="(min-width: 60rem) 130vw, 178vh"><img class="clouds" src="/p/clouds-1280.4daa5f788b.webp" srcset="/p/clouds-480.4daa5f788b.webp 480w, /p/clouds-800.4daa5f788b.webp 800w, /p/clouds-1280.4daa5f788b.webp 1280w, /p/clouds-1920.4daa5f788b.webp 1920w, /p/clouds-2560.4daa5f788b.webp 2560w" sizes="(min-width: 60rem) 130vw, 178vh" width="2560" height="1440" loading="lazy" decoding="async" alt="A small ship climbing between white clouds, with hills and a river far below."></picture>
+      <div class="text">
+        <h3>And the weather turns</h3>
+        <p>Rain comes with a front, and the front with the season, the sea and the hour. Great storms are born over warm water and travel. Snow stays lying, and a lake that has frozen hard enough carries you. The clouds you fly through are the ones that rain on the road below.</p>
+        <p class="stand"><svg aria-hidden="true"><use href="#testing"/></svg>Running in our own test build, not yet in the online game.</p>
+      </div>
+    </div>
+    <div class="here" id="space"></div>
+    <div class="step">
+      <picture><source type="image/avif" srcset="/p/up-480.7ab1720a8a.avif 480w, /p/up-800.7ab1720a8a.avif 800w, /p/up-1280.7ab1720a8a.avif 1280w, /p/up-1920.7ab1720a8a.avif 1920w, /p/up-2112.7ab1720a8a.avif 2112w" sizes="max(100vw, 130vh)"><img class="ship" src="/p/up-1280.7ab1720a8a.webp" srcset="/p/up-480.7ab1720a8a.webp 480w, /p/up-800.7ab1720a8a.webp 800w, /p/up-1280.7ab1720a8a.webp 1280w, /p/up-1920.7ab1720a8a.webp 1920w, /p/up-2112.7ab1720a8a.webp 2112w" sizes="max(100vw, 130vh)" width="2112" height="1188" loading="lazy" decoding="async" alt="A small ship high above a blue planet, its edge glowing against the black."></picture>
+      <div class="text">
+        <h3>And up</h3>
+        <p>Take a ship and keep climbing. The woods turn into a coast, the coast into a curve, and the sky goes black. There is no loading screen between the ground and the stars.</p>
+        <p class="stand"><svg aria-hidden="true"><use href="#testing"/></svg>Flown in our own test build, planned for the online game.</p>
+      </div>
+    </div>
+    <div class="here" id="planets"></div>
+    <div class="step turning">
+      <!-- The star system the game begins in: nine planets on the orbits the game itself gives them. page.js moves them as the page is scrolled. -->
+        <svg class="round" viewBox="-640 -300 1280 600" aria-hidden="true" focusable="false">
+          <defs><radialGradient id="glow"><stop offset="0" stop-color="#fff1d6"/><stop offset=".1" stop-color="#ffdca4" stop-opacity=".8"/><stop offset=".35" stop-color="#eeb05c" stop-opacity=".2"/><stop offset="1" stop-color="#eeb05c" stop-opacity="0"/></radialGradient></defs>
+          <g class="ways"><ellipse cx="-0.0" cy="0.0" rx="59.9" ry="26.4"/><ellipse cx="0.0" cy="0.0" rx="71.4" ry="31.4"/><ellipse cx="-0.0" cy="-0.0" rx="88.0" ry="38.7"/><ellipse class="home" cx="-2.3" cy="-0.3" rx="117.1" ry="51.5"/><ellipse cx="1.1" cy="1.0" rx="154.5" ry="68.0"/><ellipse cx="-0.4" cy="-0.1" rx="217.9" ry="95.9"/><ellipse cx="0.7" cy="-0.0" rx="297.7" ry="131.0"/><ellipse cx="0.9" cy="1.3" rx="438.4" ry="192.9"/><ellipse cx="-11.7" cy="-5.7" rx="620.0" ry="272.8"/></g>
+          <circle r="150" fill="url(#glow)"/><circle r="9" fill="#fff6e6"/>
+          <g class="ball" transform="translate(47.3 -16.2)"><g transform="rotate(161)"><circle r="4" fill="#1a1f20"/><path d="M0 -4A4 4 0 0 1 0 4Z" fill="#c2603f"/></g></g>
+          <g class="ball" transform="translate(-22.6 -29.8)"><g transform="rotate(53)"><circle r="3" fill="#1a1f20"/><path d="M0 -3A3 3 0 0 1 0 3Z" fill="#8f8a80"/></g></g>
+          <g class="ball" transform="translate(-30.4 -36.3)"><ellipse class="ring" rx="6.1" ry="1.8" stroke-width="1.8"/><g transform="rotate(50)"><circle r="3.5" fill="#1a1f20"/><path d="M0 -3.5A3.5 3.5 0 0 1 0 3.5Z" fill="#b98d52"/></g></g>
+          <g class="ball" transform="translate(74.2 38.7)"><ellipse class="ring" rx="14.0" ry="4.2" stroke-width="4.0"/><g transform="rotate(-152)"><circle r="8" fill="#1a1f20"/><path d="M0 -8A8 8 0 0 1 0 8Z" fill="#6f9fae"/></g></g>
+          <g class="ball" transform="translate(-83.7 57.8)"><g transform="rotate(-35)"><circle r="9" fill="#1a1f20"/><path d="M0 -9A9 9 0 0 1 0 9Z" fill="#a9c3c6"/></g></g>
+          <g class="ball" transform="translate(68.7 90.8)"><ellipse class="ring" rx="29.8" ry="8.9" stroke-width="8.5"/><g transform="rotate(-127)"><circle r="17" fill="#1a1f20"/><path d="M0 -17A17 17 0 0 1 0 17Z" fill="#b39b78"/></g></g>
+          <g class="ball" transform="translate(249.7 -71.9)"><g transform="rotate(164)"><circle r="15" fill="#1a1f20"/><path d="M0 -15A15 15 0 0 1 0 15Z" fill="#8c93a0"/></g></g>
+          <g class="ball" transform="translate(238.2 -160.9)"><g transform="rotate(146)"><circle r="12" fill="#1a1f20"/><path d="M0 -12A12 12 0 0 1 0 12Z" fill="#6f8f9c"/></g></g>
+          <g class="ball" transform="translate(599.5 39.0)"><g transform="rotate(-176)"><circle r="4" fill="#1a1f20"/><path d="M0 -4A4 4 0 0 1 0 4Z" fill="#c9cdc8"/></g></g>
+          <text x="127.5" y="66">Veridian Prime</text>
+        </svg>
+      <div class="text">
+        <h3>And round</h3>
+        <p>This is the star system you begin in. Its nine planets keep to their orbits by the laws that hold for real ones.</p>
+        <p class="day" aria-hidden="true" hidden>Scroll, and a year goes by. <span></span></p>
+        <dl>
+          <div><dt>One day on Veridian Prime</dt><dd>18 hours and 19 minutes</dd></div>
+          <div><dt>One year</dt><dd>353 of our days</dd></div>
+          <div><dt>Seasons</dt><dd>its axis leans by 22 degrees</dd></div>
+          <div><dt>Tides</dt><dd>two moons, the nearer pulls five times as hard as ours</dd></div>
+        </dl>
+        <p>Eclipses, comets, falling stars and northern lights come when they are due, and everybody under that sky sees the same one.</p>
+        <p class="stand"><svg aria-hidden="true"><use href="#testing"/></svg>Running in our own test build.</p>
+        <p class="stand"><svg aria-hidden="true"><use href="#planned"/></svg>Planned: seasons that change plants and animals, and storms, floods and fires that leave their mark on the wild.</p>
+      </div>
+    </div>
+    <div class="here" id="stars"></div>
+    <div class="step">
+      <picture><source type="image/avif" srcset="/p/wormhole-480.8d0426c787.avif 480w, /p/wormhole-800.8d0426c787.avif 800w, /p/wormhole-1280.8d0426c787.avif 1280w, /p/wormhole-1920.8d0426c787.avif 1920w, /p/wormhole-2560.8d0426c787.avif 2560w" sizes="max(100vw, 130vh)"><img src="/p/wormhole-1280.8d0426c787.webp" srcset="/p/wormhole-480.8d0426c787.webp 480w, /p/wormhole-800.8d0426c787.webp 800w, /p/wormhole-1280.8d0426c787.webp 1280w, /p/wormhole-1920.8d0426c787.webp 1920w, /p/wormhole-2560.8d0426c787.webp 2560w" sizes="max(100vw, 130vh)" width="2560" height="1440" loading="lazy" decoding="async" alt="A small ship flying into a wormhole, another sky showing inside its ring."></picture>
+      <div class="text">
+        <h3>And out</h3>
+        <p>Every star on the map is a place. Some are young and blue, some old and red, and a few are so heavy that light bends around them. They hold worlds of lava, sand, sea and ice, and giants with no ground at all. Steer into a wormhole, and you come out under another sky.</p>
+        <p class="stand"><svg aria-hidden="true"><use href="#testing"/></svg>Flown in our own test build, planned for the online game.</p>
+      </div>
+    </div>
+    <div class="here" id="timelines"></div>
+    <div class="step">
+      <picture><source type="image/avif" srcset="/p/aurora-480.606afd0de9.avif 480w, /p/aurora-800.606afd0de9.avif 800w, /p/aurora-1280.606afd0de9.avif 1280w, /p/aurora-1920.606afd0de9.avif 1920w, /p/aurora-2560.606afd0de9.avif 2560w" sizes="max(100vw, 130vh)"><img class="lights" src="/p/aurora-1280.606afd0de9.webp" srcset="/p/aurora-480.606afd0de9.webp 480w, /p/aurora-800.606afd0de9.webp 800w, /p/aurora-1280.606afd0de9.webp 1280w, /p/aurora-1920.606afd0de9.webp 1920w, /p/aurora-2560.606afd0de9.webp 2560w" sizes="max(100vw, 130vh)" width="2560" height="1440" loading="lazy" decoding="async" alt="Green northern lights over a dark sea."></picture>
+      <div class="text">
+        <h3>And into other times</h3>
+        <p>Orlo Worlds is planned for more than one timeline, with journeys from one into another. What you will find there, we keep to ourselves for now.</p>
+        <p class="stand"><svg aria-hidden="true"><use href="#planned"/></svg>Planned. No other timeline can be visited yet.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="later" id="later" aria-labelledby="later-title">
+    <h2 id="later-title">Also planned</h2>
+    <dl>
+      <div><dt><svg aria-hidden="true"><use href="#planned"/></svg>Ships of your own</dt><dd>For trade, for company, or to get away from both.</dd></div>
+      <div><dt><svg aria-hidden="true"><use href="#planned"/></svg>Doors that open</dt><dd>Halls to walk into, with things to do inside and a lamp you can switch off when you leave.</dd></div>
+    </dl>
+    <p class="date">There is no release date yet. This page will say so when there is.</p>
+  </section>
+
+  <section class="pictures" id="pictures" aria-labelledby="pictures-title">
+    <h2 id="pictures-title">Pictures</h2>
+    <p>Taken in the game, with nothing painted over. We are still working on how it looks, so they will change.</p>
+    <ul data-gallery>
+      <li><a href="/p/river-1920.c1f782b1ba.webp"><picture><source type="image/avif" srcset="/p/river-480.c1f782b1ba.avif 480w, /p/river-800.c1f782b1ba.avif 800w, /p/river-1280.c1f782b1ba.avif 1280w, /p/river-1920.c1f782b1ba.avif 1920w" sizes="(min-width: 46rem) 45vw, 100vw"><img src="/p/river-1280.c1f782b1ba.webp" srcset="/p/river-480.c1f782b1ba.webp 480w, /p/river-800.c1f782b1ba.webp 800w, /p/river-1280.c1f782b1ba.webp 1280w, /p/river-1920.c1f782b1ba.webp 1920w" sizes="(min-width: 46rem) 45vw, 100vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Clear blue water with palms on the far bank and small clouds above."></picture></a></li>
+      <li><a href="/p/well-1920.def353b824.webp"><picture><source type="image/avif" srcset="/p/well-480.def353b824.avif 480w, /p/well-800.def353b824.avif 800w, /p/well-1280.def353b824.avif 1280w, /p/well-1920.def353b824.avif 1920w" sizes="(min-width: 46rem) 45vw, 100vw"><img src="/p/well-1280.def353b824.webp" srcset="/p/well-480.def353b824.webp 480w, /p/well-800.def353b824.webp 800w, /p/well-1280.def353b824.webp 1280w, /p/well-1920.def353b824.webp 1920w" sizes="(min-width: 46rem) 45vw, 100vw" width="1920" height="1080" loading="lazy" decoding="async" alt="A stone well with a wooden bucket beside a red hall."></picture></a></li>
+      <li><a href="/p/fire-1920.6cb4fb5364.webp"><picture><source type="image/avif" srcset="/p/fire-480.6cb4fb5364.avif 480w, /p/fire-800.6cb4fb5364.avif 800w, /p/fire-1280.6cb4fb5364.avif 1280w, /p/fire-1920.6cb4fb5364.avif 1920w" sizes="(min-width: 46rem) 45vw, 100vw"><img src="/p/fire-1280.6cb4fb5364.webp" srcset="/p/fire-480.6cb4fb5364.webp 480w, /p/fire-800.6cb4fb5364.webp 800w, /p/fire-1280.6cb4fb5364.webp 1280w, /p/fire-1920.6cb4fb5364.webp 1920w" sizes="(min-width: 46rem) 45vw, 100vw" width="1920" height="1080" loading="lazy" decoding="async" alt="A kettle over a campfire, logs around it to sit on."></picture></a></li>
+      <li><a href="/p/glade-1920.92d36ed006.webp"><picture><source type="image/avif" srcset="/p/glade-480.92d36ed006.avif 480w, /p/glade-800.92d36ed006.avif 800w, /p/glade-1280.92d36ed006.avif 1280w, /p/glade-1920.92d36ed006.avif 1920w" sizes="(min-width: 46rem) 45vw, 100vw"><img src="/p/glade-1280.92d36ed006.webp" srcset="/p/glade-480.92d36ed006.webp 480w, /p/glade-800.92d36ed006.webp 800w, /p/glade-1280.92d36ed006.webp 1280w, /p/glade-1920.92d36ed006.webp 1920w" sizes="(min-width: 46rem) 45vw, 100vw" width="1920" height="1080" loading="lazy" decoding="async" alt="A meadow of long grass in evening light, spruces and hills behind."></picture></a></li>
+      <li><a href="/p/lamp-1920.80e002f46f.webp"><picture><source type="image/avif" srcset="/p/lamp-480.80e002f46f.avif 480w, /p/lamp-800.80e002f46f.avif 800w, /p/lamp-1280.80e002f46f.avif 1280w, /p/lamp-1920.80e002f46f.avif 1920w" sizes="(min-width: 46rem) 45vw, 100vw"><img src="/p/lamp-1280.80e002f46f.webp" srcset="/p/lamp-480.80e002f46f.webp 480w, /p/lamp-800.80e002f46f.webp 800w, /p/lamp-1280.80e002f46f.webp 1280w, /p/lamp-1920.80e002f46f.webp 1920w" sizes="(min-width: 46rem) 45vw, 100vw" width="1920" height="1080" loading="lazy" decoding="async" alt="A black iron street lamp with a small flame inside."></picture></a></li>
+      <li><a href="/p/table-1920.379ca5c2f9.webp"><picture><source type="image/avif" srcset="/p/table-480.379ca5c2f9.avif 480w, /p/table-800.379ca5c2f9.avif 800w, /p/table-1280.379ca5c2f9.avif 1280w, /p/table-1920.379ca5c2f9.avif 1920w" sizes="(min-width: 46rem) 45vw, 100vw"><img src="/p/table-1280.379ca5c2f9.webp" srcset="/p/table-480.379ca5c2f9.webp 480w, /p/table-800.379ca5c2f9.webp 800w, /p/table-1280.379ca5c2f9.webp 1280w, /p/table-1920.379ca5c2f9.webp 1920w" sizes="(min-width: 46rem) 45vw, 100vw" width="1920" height="1080" loading="lazy" decoding="async" alt="An outfitter’s table outdoors with hides and tools."></picture></a></li>
+      <li><a href="/p/peaks-2560.d8b913936a.webp"><picture><source type="image/avif" srcset="/p/peaks-480.d8b913936a.avif 480w, /p/peaks-800.d8b913936a.avif 800w, /p/peaks-1280.d8b913936a.avif 1280w, /p/peaks-1920.d8b913936a.avif 1920w, /p/peaks-2560.d8b913936a.avif 2560w" sizes="(min-width: 46rem) 45vw, 100vw"><img src="/p/peaks-1280.d8b913936a.webp" srcset="/p/peaks-480.d8b913936a.webp 480w, /p/peaks-800.d8b913936a.webp 800w, /p/peaks-1280.d8b913936a.webp 1280w, /p/peaks-1920.d8b913936a.webp 1920w, /p/peaks-2560.d8b913936a.webp 2560w" sizes="(min-width: 46rem) 45vw, 100vw" width="2560" height="1440" loading="lazy" decoding="async" alt="Rocky mountains with snow on them, under a deep blue sky."></picture></a></li>
+      <li><a href="/p/snow-2560.45739788d6.webp"><picture><source type="image/avif" srcset="/p/snow-480.45739788d6.avif 480w, /p/snow-800.45739788d6.avif 800w, /p/snow-1280.45739788d6.avif 1280w, /p/snow-1920.45739788d6.avif 1920w, /p/snow-2560.45739788d6.avif 2560w" sizes="(min-width: 46rem) 45vw, 100vw"><img src="/p/snow-1280.45739788d6.webp" srcset="/p/snow-480.45739788d6.webp 480w, /p/snow-800.45739788d6.webp 800w, /p/snow-1280.45739788d6.webp 1280w, /p/snow-1920.45739788d6.webp 1920w, /p/snow-2560.45739788d6.webp 2560w" sizes="(min-width: 46rem) 45vw, 100vw" width="2560" height="1440" loading="lazy" decoding="async" alt="Snow falling on a small town of grey stone houses, a black street lamp beside the path."></picture></a></li>
+      <li><a href="/p/hole-2560.7e59cfd007.webp"><picture><source type="image/avif" srcset="/p/hole-480.7e59cfd007.avif 480w, /p/hole-800.7e59cfd007.avif 800w, /p/hole-1280.7e59cfd007.avif 1280w, /p/hole-1920.7e59cfd007.avif 1920w, /p/hole-2560.7e59cfd007.avif 2560w" sizes="(min-width: 46rem) 45vw, 100vw"><img src="/p/hole-1280.7e59cfd007.webp" srcset="/p/hole-480.7e59cfd007.webp 480w, /p/hole-800.7e59cfd007.webp 800w, /p/hole-1280.7e59cfd007.webp 1280w, /p/hole-1920.7e59cfd007.webp 1920w, /p/hole-2560.7e59cfd007.webp 2560w" sizes="(min-width: 46rem) 45vw, 100vw" width="2560" height="1440" loading="lazy" decoding="async" alt="A small ship before a black hole with a glowing disc, the light of the stars bent into rings around it."></picture></a></li>
+      <li><a href="/p/hills-1920.572c03c861.webp"><picture><source type="image/avif" srcset="/p/hills-480.572c03c861.avif 480w, /p/hills-800.572c03c861.avif 800w, /p/hills-1280.572c03c861.avif 1280w, /p/hills-1920.572c03c861.avif 1920w" sizes="(min-width: 46rem) 45vw, 100vw"><img src="/p/hills-1280.572c03c861.webp" srcset="/p/hills-480.572c03c861.webp 480w, /p/hills-800.572c03c861.webp 800w, /p/hills-1280.572c03c861.webp 1280w, /p/hills-1920.572c03c861.webp 1920w" sizes="(min-width: 46rem) 45vw, 100vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Broad trees on a hill in low evening sun."></picture></a></li>
+      <li><a href="/p/eclipse-2560.c1e3d9bf86.webp"><picture><source type="image/avif" srcset="/p/eclipse-480.c1e3d9bf86.avif 480w, /p/eclipse-800.c1e3d9bf86.avif 800w, /p/eclipse-1280.c1e3d9bf86.avif 1280w, /p/eclipse-1920.c1e3d9bf86.avif 1920w, /p/eclipse-2560.c1e3d9bf86.avif 2560w" sizes="(min-width: 46rem) 45vw, 100vw"><img src="/p/eclipse-1280.c1e3d9bf86.webp" srcset="/p/eclipse-480.c1e3d9bf86.webp 480w, /p/eclipse-800.c1e3d9bf86.webp 800w, /p/eclipse-1280.c1e3d9bf86.webp 1280w, /p/eclipse-1920.c1e3d9bf86.webp 1920w, /p/eclipse-2560.c1e3d9bf86.webp 2560w" sizes="(min-width: 46rem) 45vw, 100vw" width="2560" height="1440" loading="lazy" decoding="async" alt="A moon covers the sun over the open sea, and the planet’s own rings cross the sky beside it."></picture></a></li>
+      <li><a href="/p/jump-2560.94c2ac6066.webp"><picture><source type="image/avif" srcset="/p/jump-480.94c2ac6066.avif 480w, /p/jump-800.94c2ac6066.avif 800w, /p/jump-1280.94c2ac6066.avif 1280w, /p/jump-1920.94c2ac6066.avif 1920w, /p/jump-2560.94c2ac6066.avif 2560w" sizes="(min-width: 46rem) 45vw, 100vw"><img src="/p/jump-1280.94c2ac6066.webp" srcset="/p/jump-480.94c2ac6066.webp 480w, /p/jump-800.94c2ac6066.webp 800w, /p/jump-1280.94c2ac6066.webp 1280w, /p/jump-1920.94c2ac6066.webp 1920w, /p/jump-2560.94c2ac6066.webp 2560w" sizes="(min-width: 46rem) 45vw, 100vw" width="2560" height="1440" loading="lazy" decoding="async" alt="A small ship jumping between stars, the stars drawn out into streaks."></picture></a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <p class="name"><svg class="shard" aria-hidden="true"><use href="#shard"/></svg>Orlo Worlds</p>
+  <p>In development. Everything shown here comes from the game itself.</p>
+  <p>This page counts nobody, sets no cookies and loads nothing from elsewhere. GitHub keeps it for us and notes the internet addresses of visitors for security.</p>
+  <p class="small">Typefaces: <a href="/fonts/Barlow-LICENSE.txt">Barlow</a> and <a href="/fonts/Lora-LICENSE.txt">Lora</a>, under the SIL Open Font License.</p>
+</footer>
+
+<dialog class="viewer" aria-label="Picture">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <div class="keys">
+    <button type="button" data-go="-1" aria-label="Picture before">‹</button>
+    <button type="button" data-go="1" aria-label="Next picture">›</button>
+    <button type="button" data-close>Close</button>
+  </div>
+</dialog>
+
+</body>
+</html>
